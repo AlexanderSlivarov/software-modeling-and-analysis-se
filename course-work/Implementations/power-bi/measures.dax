@@ -1,0 +1,109 @@
+// Patreon – DAX мерки (същите като в Patreon_Report.SemanticModel/definition/tables/_Measures.tmdl)
+
+
+// ----------------------------- Revenue -----------------------------
+
+Gross Revenue =
+CALCULATE ( SUM ( FactPayments[GrossAmount] ), FactPayments[IsSuccessful] = TRUE () )
+
+Platform Fees =
+CALCULATE ( SUM ( FactPayments[FeeAmount] ), FactPayments[IsSuccessful] = TRUE () )
+
+Creator Payouts =
+CALCULATE ( SUM ( FactPayments[NetAmount] ), FactPayments[IsSuccessful] = TRUE () )
+
+Paying Patrons =
+CALCULATE ( DISTINCTCOUNT ( FactPayments[PatronKey] ), FactPayments[IsSuccessful] = TRUE () )
+
+ARPU =
+DIVIDE ( [Gross Revenue], [Paying Patrons] )
+
+Successful Payments =
+CALCULATE ( COUNTROWS ( FactPayments ), FactPayments[IsSuccessful] = TRUE () )
+
+Failed Payments % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactPayments ), FactPayments[PaymentStatus] = "Failed" ),
+    COUNTROWS ( FactPayments )
+)
+
+Revenue MoM % =
+VAR CurrentRevenue = [Gross Revenue]
+VAR PreviousRevenue = CALCULATE ( [Gross Revenue], DATEADD ( DimDate[FullDate], -1, MONTH ) )
+RETURN DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue )
+
+
+// ----------------------------- Subscriptions -----------------------------
+
+New Subscriptions =
+COUNTROWS ( FactSubscriptions )
+
+Ended Subscriptions =
+CALCULATE (
+    COUNTROWS ( FactSubscriptions ),
+    NOT ISBLANK ( FactSubscriptions[EndDateKey] ),
+    USERELATIONSHIP ( FactSubscriptions[EndDateKey], DimDate[DateKey] )
+)
+
+Churn Rate % =
+DIVIDE ( [Ended Subscriptions], [Active at Period Start] + [New Subscriptions] )
+Active Subscriptions =
+VAR LastDataKey = CALCULATE ( MAX ( FactPayments[DateKey] ), REMOVEFILTERS () )
+VAR LastKey = MAX ( DimDate[DateKey] )
+VAR FirstKey = MIN ( DimDate[DateKey] )
+VAR Result =
+    CALCULATE (
+        COUNTROWS ( FactSubscriptions ),
+        REMOVEFILTERS ( DimDate ),
+        FILTER (
+            ALL ( FactSubscriptions[StartDateKey], FactSubscriptions[EndDateKey] ),
+            FactSubscriptions[StartDateKey] <= LastKey
+                && ( ISBLANK ( FactSubscriptions[EndDateKey] ) || FactSubscriptions[EndDateKey] > LastKey )
+        )
+    )
+RETURN IF ( FirstKey > LastDataKey || Result = 0, BLANK (), Result )
+
+Active at Period Start =
+VAR LastDataKey = CALCULATE ( MAX ( FactPayments[DateKey] ), REMOVEFILTERS () )
+VAR FirstKey = MIN ( DimDate[DateKey] )
+VAR Result =
+    CALCULATE (
+        COUNTROWS ( FactSubscriptions ),
+        REMOVEFILTERS ( DimDate ),
+        FILTER (
+            ALL ( FactSubscriptions[StartDateKey], FactSubscriptions[EndDateKey] ),
+            FactSubscriptions[StartDateKey] < FirstKey
+                && ( ISBLANK ( FactSubscriptions[EndDateKey] ) || FactSubscriptions[EndDateKey] >= FirstKey )
+        )
+    )
+RETURN IF ( FirstKey > LastDataKey || Result = 0, BLANK (), Result )
+
+Churn Rate % =
+DIVIDE ( [Ended Subscriptions], [Active at Period Start] + [New Subscriptions] )
+
+Avg Duration (months) =
+AVERAGE ( FactSubscriptions[DurationMonths] )
+
+Current Active Patrons =
+CALCULATE ( DISTINCTCOUNT ( FactSubscriptions[PatronKey] ), FactSubscriptions[IsActive] = TRUE () )
+
+
+// ----------------------------- Engagement -----------------------------
+
+Posts =
+COUNTROWS ( FactEngagement )
+
+Total Likes =
+SUM ( FactEngagement[LikesCount] )
+
+Total Comments =
+SUM ( FactEngagement[CommentsCount] )
+
+Avg Likes per Post =
+DIVIDE ( [Total Likes], [Posts] )
+
+Avg Comments per Post =
+DIVIDE ( [Total Comments], [Posts] )
+
+Engagement Score =
+SUM ( FactEngagement[EngagementScore] )

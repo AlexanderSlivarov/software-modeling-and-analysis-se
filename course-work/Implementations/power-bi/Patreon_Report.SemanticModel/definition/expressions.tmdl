@@ -1,0 +1,10 @@
+expression Server = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 89210c35-8549-55be-a8da-7c65b8e85125
+
+	annotation PBI_ResultType = Text
+
+expression Database = "PatreonDW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3629014e-e714-5287-9ae4-cdf07bbab435
+
+	annotation PBI_ResultType = Text
+

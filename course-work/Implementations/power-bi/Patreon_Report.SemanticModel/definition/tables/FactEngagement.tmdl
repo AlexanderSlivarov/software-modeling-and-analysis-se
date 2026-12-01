@@ -1,0 +1,119 @@
+table FactEngagement
+	lineageTag: f96517e0-cbb9-5834-8d85-a0950d48db24
+
+	column PostID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fa1339d-00e2-5bdd-b253-7371697d60a9
+		summarizeBy: none
+		sourceColumn: PostID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PublishDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d964ac8b-0209-5432-bfb9-4c512165eddc
+		summarizeBy: none
+		sourceColumn: PublishDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e8f6b11-9332-529c-8ee3-4b69aab2d663
+		summarizeBy: none
+		sourceColumn: CreatorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 834008a1-7d1f-5c77-9934-d3e8d3317bb4
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92e1adab-823f-5465-8d97-b7e0be29ecd3
+		summarizeBy: none
+		sourceColumn: PostTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LikesCount
+		dataType: int64
+		formatString: 0
+		lineageTag: dad0d593-650b-5cd5-8faa-76bb65f009f0
+		summarizeBy: sum
+		sourceColumn: LikesCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommentsCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 654f3e48-cc78-548e-bb65-eaa8eec11b8b
+		summarizeBy: sum
+		sourceColumn: CommentsCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorReplies
+		dataType: int64
+		formatString: 0
+		lineageTag: 55ef491c-940a-534c-acc4-0668f05a21fc
+		summarizeBy: sum
+		sourceColumn: CreatorReplies
+
+		annotation SummarizationSetBy = Automatic
+
+	column UniqueCommenters
+		dataType: int64
+		formatString: 0
+		lineageTag: a70c31f9-676d-50e3-94c9-736898f71cac
+		summarizeBy: sum
+		sourceColumn: UniqueCommenters
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccessibleTiers
+		dataType: int64
+		formatString: 0
+		lineageTag: 339f56a1-bde3-5046-8021-531eff36b2bc
+		summarizeBy: none
+		sourceColumn: AccessibleTiers
+
+		annotation SummarizationSetBy = Automatic
+
+	column EngagementScore
+		dataType: int64
+		formatString: 0
+		lineageTag: a9e74df1-6b55-582d-bca3-bf1d6598aced
+		summarizeBy: sum
+		sourceColumn: EngagementScore
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactEngagement = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_FactEngagement = Source{[Schema="dbo",Item="FactEngagement"]}[Data]
+				in
+				    dbo_FactEngagement
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

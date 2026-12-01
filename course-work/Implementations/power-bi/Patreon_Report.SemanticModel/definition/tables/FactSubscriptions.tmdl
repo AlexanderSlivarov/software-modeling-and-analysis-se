@@ -1,0 +1,157 @@
+table FactSubscriptions
+	lineageTag: 8ce77739-bdae-571d-b846-4b8a15e11341
+
+	column SubscriptionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 72d9eae9-640e-531a-a035-3b67c8643a3a
+		summarizeBy: none
+		sourceColumn: SubscriptionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 00861859-d41a-564d-9f3d-009f33bd0b5d
+		summarizeBy: none
+		sourceColumn: StartDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6352adf-49c1-57a0-834b-37bd12131152
+		summarizeBy: none
+		sourceColumn: EndDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatronKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e4f093b4-d7c0-58ab-97ee-70ca33fd99fe
+		summarizeBy: none
+		sourceColumn: PatronKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5bd240e0-a3c7-53c9-981d-1ae8c794a6c3
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee0e6d44-c7a5-5bc0-aad8-120232e25024
+		summarizeBy: none
+		sourceColumn: CreatorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 291a0b45-91db-57e4-836e-574c7b218fca
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20eb8d7c-32bb-522a-b120-4cff010aefee
+		summarizeBy: none
+		sourceColumn: TierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 9858b916-4930-502d-b365-effe8179da08
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5cf80ca7-29a1-5298-aa6d-7f44870cecb5
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsChurned
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 75846f0a-f39c-57a7-9f61-112e195c9b68
+		summarizeBy: none
+		sourceColumn: IsChurned
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationMonths
+		dataType: int64
+		formatString: 0
+		lineageTag: f9a43808-57a3-5ab1-898f-ea0bfd425f88
+		summarizeBy: none
+		sourceColumn: DurationMonths
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyPrice
+		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		lineageTag: aa91b43b-90d6-57ae-a72a-762acdc25225
+		summarizeBy: sum
+		sourceColumn: MonthlyPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentsCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f5af7bf-b16b-558c-9f63-f457b11c4b12
+		summarizeBy: sum
+		sourceColumn: PaymentsCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalPaid
+		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		lineageTag: 6ad2a6f1-e79c-52c9-8068-fbf1f63b646c
+		summarizeBy: sum
+		sourceColumn: TotalPaid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSubscriptions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_FactSubscriptions = Source{[Schema="dbo",Item="FactSubscriptions"]}[Data]
+				in
+				    dbo_FactSubscriptions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,80 @@
+{
+  "name": "Patreon Course Project",
+  "dataColors": [
+    "#FF424D",
+    "#052D49",
+    "#F6A623",
+    "#2E86AB",
+    "#7B61FF",
+    "#3BB273",
+    "#E15A97",
+    "#8C8C8C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#141414",
+  "tableAccent": "#FF424D",
+  "good": "#3BB273",
+  "neutral": "#F6A623",
+  "bad": "#FF424D",
+  "maximum": "#FF424D",
+  "center": "#F6A623",
+  "minimum": "#FFE3E4",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#141414"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#141414"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#4A4A4A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#052D49"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F7F7F8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

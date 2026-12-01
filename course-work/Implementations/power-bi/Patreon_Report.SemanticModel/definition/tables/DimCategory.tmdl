@@ -1,0 +1,43 @@
+table DimCategory
+	lineageTag: 9b0b7359-d181-5928-869a-b3baa93e786d
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 11f2ea15-73e4-598a-b61a-bfcaa2ba4c07
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 46b041c6-3ac3-5eae-916e-3302b6e5e743
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: d6afeeac-7d5a-5269-a29e-8568c16eba9d
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCategory = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_DimCategory = Source{[Schema="dbo",Item="DimCategory"]}[Data]
+				in
+				    dbo_DimCategory
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

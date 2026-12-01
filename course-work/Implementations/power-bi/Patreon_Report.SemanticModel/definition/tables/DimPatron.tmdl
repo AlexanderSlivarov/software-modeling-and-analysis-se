@@ -1,0 +1,98 @@
+table DimPatron
+	lineageTag: 019d106b-3719-5bb4-b02d-3f2048c32658
+
+	column PatronKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 018eca08-1cdc-5d3f-9672-8df396c25d59
+		summarizeBy: none
+		sourceColumn: PatronKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column UserID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9605e875-48a8-5c19-8d10-df7ab228af74
+		summarizeBy: none
+		sourceColumn: UserID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Username
+		dataType: string
+		lineageTag: 67e19204-2d83-5821-82e2-a60ede085729
+		summarizeBy: none
+		sourceColumn: Username
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 51ae6875-249c-5aad-83b6-ab57e390aa90
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthYear
+		dataType: int64
+		formatString: 0
+		lineageTag: a997604c-424d-581d-b9b4-cccd0e056159
+		summarizeBy: none
+		sourceColumn: BirthYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 16182908-c17c-53ae-91e7-17971244a444
+		summarizeBy: none
+		sourceColumn: RegistrationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RegistrationYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 29eb16fb-2227-5a04-8081-46f571e99193
+		summarizeBy: none
+		sourceColumn: RegistrationYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCreator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 820367e4-3934-578f-9432-a10b20fc92bb
+		summarizeBy: none
+		sourceColumn: IsCreator
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsBlocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3e6d9fed-30d5-5644-a0ae-b1159a0f9c1b
+		summarizeBy: none
+		sourceColumn: IsBlocked
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPatron = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_DimPatron = Source{[Schema="dbo",Item="DimPatron"]}[Data]
+				in
+				    dbo_DimPatron
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

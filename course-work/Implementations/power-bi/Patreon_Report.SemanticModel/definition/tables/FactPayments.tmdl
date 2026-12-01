@@ -1,0 +1,148 @@
+table FactPayments
+	lineageTag: 50827710-cd41-55e7-8240-04de40bc917a
+
+	column PaymentID
+		dataType: int64
+		formatString: 0
+		lineageTag: 71f299c2-f3f3-5185-b974-6a41cedd2d2a
+		summarizeBy: none
+		sourceColumn: PaymentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 470d544a-9118-5cc1-b6d7-fb69ae1e3940
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatronKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e886236f-8936-5797-a175-21a37ef4af33
+		summarizeBy: none
+		sourceColumn: PatronKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f924350e-9bea-58cf-8874-c8b0879be18b
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d965a24-846a-56f9-8889-0ab2d0aa175a
+		summarizeBy: none
+		sourceColumn: CreatorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb416471-ca74-545f-814d-ba34e22adf19
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 548e9ae9-6d0d-5954-b828-760975b6e4db
+		summarizeBy: none
+		sourceColumn: TierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b549682f-0e58-5c4f-9e6f-d0a621e93cbb
+		summarizeBy: none
+		sourceColumn: PaymentMethodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubscriptionID
+		dataType: int64
+		formatString: 0
+		lineageTag: ae04840b-66df-54f7-bed8-c0ea36511384
+		summarizeBy: none
+		sourceColumn: SubscriptionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentStatus
+		dataType: string
+		lineageTag: 90b8bbe9-544c-58e2-b130-92b446b6bbc4
+		summarizeBy: none
+		sourceColumn: PaymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsSuccessful
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e3e1458a-f87f-5ceb-87bc-c1708494a241
+		summarizeBy: none
+		sourceColumn: IsSuccessful
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossAmount
+		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		lineageTag: 3207a92a-57cc-52fb-905d-e42515fe5e4f
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeeAmount
+		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		lineageTag: 189d4788-1c8d-5fd5-9fd7-129da2ac1806
+		summarizeBy: sum
+		sourceColumn: FeeAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetAmount
+		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		lineageTag: 81e5f93d-b2a7-5c8d-8d1e-33a0d413aec6
+		summarizeBy: sum
+		sourceColumn: NetAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactPayments = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_FactPayments = Source{[Schema="dbo",Item="FactPayments"]}[Data]
+				in
+				    dbo_FactPayments
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

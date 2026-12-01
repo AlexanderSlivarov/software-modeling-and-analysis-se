@@ -1,0 +1,42 @@
+table DimPostType
+	lineageTag: 15cdf7cf-a134-5bdf-89bd-23a4f168da9f
+
+	column PostTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 11de2e94-d1d7-5088-8539-10f1b553edb5
+		summarizeBy: none
+		sourceColumn: PostTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostType
+		dataType: string
+		lineageTag: 616c3e2b-4216-564f-b1cb-1811095f85c3
+		summarizeBy: none
+		sourceColumn: PostType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visibility
+		dataType: string
+		lineageTag: eebec9ad-04c8-5a4b-b23a-fb2d65199600
+		summarizeBy: none
+		sourceColumn: Visibility
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPostType = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_DimPostType = Source{[Schema="dbo",Item="DimPostType"]}[Data]
+				in
+				    dbo_DimPostType
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

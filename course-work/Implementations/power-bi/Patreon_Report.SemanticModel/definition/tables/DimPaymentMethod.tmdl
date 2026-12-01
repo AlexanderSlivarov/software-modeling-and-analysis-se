@@ -1,0 +1,43 @@
+table DimPaymentMethod
+	lineageTag: 310af77c-70aa-5f99-ab76-9ff8f547cc3c
+
+	column PaymentMethodKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1f83202-227f-5303-bc29-0f31f9a86569
+		summarizeBy: none
+		sourceColumn: PaymentMethodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodID
+		dataType: int64
+		formatString: 0
+		lineageTag: 213e7afb-f304-5dba-b56f-fd2f82c6e24a
+		summarizeBy: none
+		sourceColumn: PaymentMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: 230d53cf-0058-5c4e-a7f1-8b5978874dc5
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPaymentMethod = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_DimPaymentMethod = Source{[Schema="dbo",Item="DimPaymentMethod"]}[Data]
+				in
+				    dbo_DimPaymentMethod
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

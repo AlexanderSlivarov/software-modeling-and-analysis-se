@@ -1,0 +1,164 @@
+table _Measures
+	lineageTag: 5c73746a-1d17-5b69-88a1-34d5a0231bce
+
+	measure 'Gross Revenue' = CALCULATE ( SUM ( FactPayments[GrossAmount] ), FactPayments[IsSuccessful] = TRUE () )
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		displayFolder: Revenue
+		lineageTag: 051bee34-07e2-5864-9771-252184d24e7b
+
+	measure 'Platform Fees' = CALCULATE ( SUM ( FactPayments[FeeAmount] ), FactPayments[IsSuccessful] = TRUE () )
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		displayFolder: Revenue
+		lineageTag: 43830010-48bf-526e-adb9-31501a0cc02f
+
+	measure 'Creator Payouts' = CALCULATE ( SUM ( FactPayments[NetAmount] ), FactPayments[IsSuccessful] = TRUE () )
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		displayFolder: Revenue
+		lineageTag: 150a7d8a-a31c-5ced-aa35-07c1a76632a5
+
+	measure 'Paying Patrons' = CALCULATE ( DISTINCTCOUNT ( FactPayments[PatronKey] ), FactPayments[IsSuccessful] = TRUE () )
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: 1b9dbd77-f242-521a-97ab-b88ba4c5aef2
+
+	measure ARPU = DIVIDE ( [Gross Revenue], [Paying Patrons] )
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		displayFolder: Revenue
+		lineageTag: 789c4f9b-2806-57bb-ba21-344e49996b46
+
+	measure 'Successful Payments' = CALCULATE ( COUNTROWS ( FactPayments ), FactPayments[IsSuccessful] = TRUE () )
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: 64b79b85-c1a0-5f77-91fa-eaa713e89c4e
+
+	measure 'Failed Payments %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( FactPayments ), FactPayments[PaymentStatus] = "Failed" ),
+			    COUNTROWS ( FactPayments )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Revenue
+		lineageTag: 841cb7ba-7e58-52c6-a771-7952c2f48802
+
+	measure 'Revenue MoM %' =
+			VAR CurrentRevenue = [Gross Revenue]
+			VAR PreviousRevenue = CALCULATE ( [Gross Revenue], DATEADD ( DimDate[FullDate], -1, MONTH ) )
+			RETURN DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Revenue
+		lineageTag: 6e060346-2ea9-5f42-9a5c-25b85d830333
+
+	measure 'New Subscriptions' = COUNTROWS ( FactSubscriptions )
+		formatString: #,0
+		displayFolder: Subscriptions
+		lineageTag: 8aa63d37-4d3f-54ec-9842-83326bb9e05e
+
+	measure 'Ended Subscriptions' =
+			
+			CALCULATE (
+			    COUNTROWS ( FactSubscriptions ),
+			    NOT ISBLANK ( FactSubscriptions[EndDateKey] ),
+			    USERELATIONSHIP ( FactSubscriptions[EndDateKey], DimDate[DateKey] )
+			)
+		formatString: #,0
+		displayFolder: Subscriptions
+		lineageTag: f7281d30-6bbb-5061-9a8d-3a7b20d95716
+
+	measure 'Active Subscriptions' =
+			VAR LastDataKey = CALCULATE ( MAX ( FactPayments[DateKey] ), REMOVEFILTERS () )
+			VAR LastKey = MAX ( DimDate[DateKey] )
+			VAR FirstKey = MIN ( DimDate[DateKey] )
+			VAR Result =
+			    CALCULATE (
+			        COUNTROWS ( FactSubscriptions ),
+			        REMOVEFILTERS ( DimDate ),
+			        FILTER (
+			            ALL ( FactSubscriptions[StartDateKey], FactSubscriptions[EndDateKey] ),
+			            FactSubscriptions[StartDateKey] <= LastKey
+			                && ( ISBLANK ( FactSubscriptions[EndDateKey] ) || FactSubscriptions[EndDateKey] > LastKey )
+			        )
+			    )
+			RETURN IF ( FirstKey > LastDataKey || Result = 0, BLANK (), Result )
+		formatString: #,0
+		displayFolder: Subscriptions
+		lineageTag: 84218810-fc35-5b96-acc3-601d8c5a3e5c
+
+	measure 'Active at Period Start' =
+			VAR LastDataKey = CALCULATE ( MAX ( FactPayments[DateKey] ), REMOVEFILTERS () )
+			VAR FirstKey = MIN ( DimDate[DateKey] )
+			VAR Result =
+			    CALCULATE (
+			        COUNTROWS ( FactSubscriptions ),
+			        REMOVEFILTERS ( DimDate ),
+			        FILTER (
+			            ALL ( FactSubscriptions[StartDateKey], FactSubscriptions[EndDateKey] ),
+			            FactSubscriptions[StartDateKey] < FirstKey
+			                && ( ISBLANK ( FactSubscriptions[EndDateKey] ) || FactSubscriptions[EndDateKey] >= FirstKey )
+			        )
+			    )
+			RETURN IF ( FirstKey > LastDataKey || Result = 0, BLANK (), Result )
+		formatString: #,0
+		displayFolder: Subscriptions
+		lineageTag: 4c749352-500d-5512-b38c-728721ea63be
+
+	measure 'Churn Rate %' =
+			
+			DIVIDE ( [Ended Subscriptions], [Active at Period Start] + [New Subscriptions] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Subscriptions
+		lineageTag: c6399caf-c9e2-54d9-9358-7a78c24f418d
+
+	measure 'Avg Duration (months)' = AVERAGE ( FactSubscriptions[DurationMonths] )
+		formatString: #,0.0
+		displayFolder: Subscriptions
+		lineageTag: befc478f-45ee-55b2-b498-f56d5d6ef862
+
+	measure 'Current Active Patrons' = CALCULATE ( DISTINCTCOUNT ( FactSubscriptions[PatronKey] ), FactSubscriptions[IsActive] = TRUE () )
+		formatString: #,0
+		displayFolder: Subscriptions
+		lineageTag: 77ba0bc3-ecf4-5e0b-8854-4629aa8a1bfb
+
+	measure Posts = COUNTROWS ( FactEngagement )
+		formatString: #,0
+		displayFolder: Engagement
+		lineageTag: da9396f7-6638-5538-8458-8f84bee42c8f
+
+	measure 'Total Likes' = SUM ( FactEngagement[LikesCount] )
+		formatString: #,0
+		displayFolder: Engagement
+		lineageTag: 3b685725-33fe-507a-8736-985a3acfab95
+
+	measure 'Total Comments' = SUM ( FactEngagement[CommentsCount] )
+		formatString: #,0
+		displayFolder: Engagement
+		lineageTag: 5678d135-5f69-5b61-a63b-00d28dd3e1ca
+
+	measure 'Avg Likes per Post' = DIVIDE ( [Total Likes], [Posts] )
+		formatString: #,0.00
+		displayFolder: Engagement
+		lineageTag: 562be7f6-df44-5dab-ad28-b4774db37522
+
+	measure 'Avg Comments per Post' = DIVIDE ( [Total Comments], [Posts] )
+		formatString: #,0.00
+		displayFolder: Engagement
+		lineageTag: 53b33fca-cece-5651-911b-6c231af784d9
+
+	measure 'Engagement Score' = SUM ( FactEngagement[EngagementScore] )
+		formatString: #,0
+		displayFolder: Engagement
+		lineageTag: 52dcc4e9-a2ef-5750-b304-b1ab5f8ca842
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: cb0ab01f-8655-5733-bc9c-c08aecaac747
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = {0}
+

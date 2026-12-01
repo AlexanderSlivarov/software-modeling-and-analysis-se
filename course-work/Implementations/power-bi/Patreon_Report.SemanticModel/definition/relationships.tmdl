@@ -1,0 +1,73 @@
+relationship 83792a78-0795-52fb-ae48-9f86ec1da854
+	fromColumn: FactPayments.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 56ac64cb-8900-5124-953e-d61430880776
+	fromColumn: FactPayments.PatronKey
+	toColumn: DimPatron.PatronKey
+
+relationship 430bde1c-c978-58b4-a2d2-4ce34865cb34
+	fromColumn: FactPayments.CountryKey
+	toColumn: DimCountry.CountryKey
+
+relationship f6f88437-391c-5e08-b19a-33c2f4108ff8
+	fromColumn: FactPayments.CreatorKey
+	toColumn: DimCreator.CreatorKey
+
+relationship 4d76b089-223b-52ca-a9b6-4f4d67674f2d
+	fromColumn: FactPayments.CategoryKey
+	toColumn: DimCategory.CategoryKey
+
+relationship f70307c4-cf4b-5a6d-b357-8cf4db68f22a
+	fromColumn: FactPayments.TierKey
+	toColumn: DimTier.TierKey
+
+relationship 99e7c7bd-a29c-5410-a574-46afe309f9cb
+	fromColumn: FactPayments.PaymentMethodKey
+	toColumn: DimPaymentMethod.PaymentMethodKey
+
+relationship 51492fc6-b288-53f5-9272-b89dc62db8b3
+	fromColumn: FactSubscriptions.StartDateKey
+	toColumn: DimDate.DateKey
+
+relationship a0bd04f6-eac2-50fd-acf7-1f7b442b63a3
+	isActive: false
+	fromColumn: FactSubscriptions.EndDateKey
+	toColumn: DimDate.DateKey
+
+relationship b264f44f-0272-57da-99f0-7a8de9ed5e1c
+	fromColumn: FactSubscriptions.PatronKey
+	toColumn: DimPatron.PatronKey
+
+relationship b8b8836b-0281-5305-87a7-b1615c44a504
+	fromColumn: FactSubscriptions.CountryKey
+	toColumn: DimCountry.CountryKey
+
+relationship f7902b45-279c-50c3-8b30-76e394b5b3ef
+	fromColumn: FactSubscriptions.CreatorKey
+	toColumn: DimCreator.CreatorKey
+
+relationship 065c4bec-a549-5a27-b5d6-e2874f324c04
+	fromColumn: FactSubscriptions.CategoryKey
+	toColumn: DimCategory.CategoryKey
+
+relationship 6820d20e-ab7c-54e2-8119-cf8e18e4ae9a
+	fromColumn: FactSubscriptions.TierKey
+	toColumn: DimTier.TierKey
+
+relationship a981196f-a8b0-56b4-960e-875a4e33c054
+	fromColumn: FactEngagement.PublishDateKey
+	toColumn: DimDate.DateKey
+
+relationship 95e0eb3d-4eeb-5e63-9592-37eeab9e7f06
+	fromColumn: FactEngagement.CreatorKey
+	toColumn: DimCreator.CreatorKey
+
+relationship 2bdb4c55-c81b-50e8-ab72-5849500362fd
+	fromColumn: FactEngagement.CategoryKey
+	toColumn: DimCategory.CategoryKey
+
+relationship a06b673d-10d4-51d2-b0c2-55737b441276
+	fromColumn: FactEngagement.PostTypeKey
+	toColumn: DimPostType.PostTypeKey
+

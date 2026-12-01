@@ -1,0 +1,71 @@
+table DimCreator
+	lineageTag: a03a0976-281e-5569-a269-e5ef33c0b47e
+
+	column CreatorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55cf2f5e-d340-5f10-a69d-33045c39b022
+		summarizeBy: none
+		sourceColumn: CreatorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 620210c7-63c0-55a1-b74a-19296d9ce42c
+		summarizeBy: none
+		sourceColumn: CreatorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PageName
+		dataType: string
+		lineageTag: f4b3a632-c8f8-51d9-8fb9-1ee7597ec557
+		summarizeBy: none
+		sourceColumn: PageName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Slug
+		dataType: string
+		lineageTag: 3d104cc7-f9d4-50ef-8267-c24fbe953ebf
+		summarizeBy: none
+		sourceColumn: Slug
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorSince
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a86fe01b-eaca-54e1-afaf-0bed98b65405
+		summarizeBy: none
+		sourceColumn: CreatorSince
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TierCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 00df530e-42d0-5318-b536-ba3f586a46cc
+		summarizeBy: none
+		sourceColumn: TierCount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCreator = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_DimCreator = Source{[Schema="dbo",Item="DimCreator"]}[Data]
+				in
+				    dbo_DimCreator
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

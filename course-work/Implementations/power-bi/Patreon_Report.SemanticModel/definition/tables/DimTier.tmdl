@@ -1,0 +1,86 @@
+table DimTier
+	lineageTag: 75a69fca-70d2-5454-bd02-db313fadaaa8
+
+	column TierKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d3f1b2d8-1c72-5435-b481-057e79906694
+		summarizeBy: none
+		sourceColumn: TierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierID
+		dataType: int64
+		formatString: 0
+		lineageTag: c0daff67-22dc-5a17-8938-da177a2231d6
+		summarizeBy: none
+		sourceColumn: TierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierName
+		dataType: string
+		lineageTag: d9579fe3-d5da-5c08-8eeb-a55f93a2d004
+		summarizeBy: none
+		sourceColumn: TierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorPage
+		dataType: string
+		lineageTag: 79428d68-cc07-5e78-b419-db38625dbab0
+		summarizeBy: none
+		sourceColumn: CreatorPage
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyPrice
+		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
+		lineageTag: 4b464757-9556-5165-ba38-5a70d9495320
+		summarizeBy: sum
+		sourceColumn: MonthlyPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriceBand
+		dataType: string
+		lineageTag: 74a5c196-3677-5c78-b506-4b4121974535
+		summarizeBy: none
+		sourceColumn: PriceBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 77b6e522-fc57-5167-8690-2378583871bf
+		summarizeBy: none
+		sourceColumn: TierLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column HasPatronLimit
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c46af57a-839e-5c1c-b608-c5a15a736588
+		summarizeBy: none
+		sourceColumn: HasPatronLimit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTier = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_DimTier = Source{[Schema="dbo",Item="DimTier"]}[Data]
+				in
+				    dbo_DimTier
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

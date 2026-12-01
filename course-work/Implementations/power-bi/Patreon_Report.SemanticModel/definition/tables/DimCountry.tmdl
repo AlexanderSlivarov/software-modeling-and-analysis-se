@@ -1,0 +1,53 @@
+table DimCountry
+	lineageTag: a8597ca7-4a08-5d1e-bf34-32960f91eb0f
+
+	column CountryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a917624c-01db-5ab0-898a-2be4c9c472f5
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 44e6c1fb-ae74-507a-82fb-dc736889465a
+		summarizeBy: none
+		sourceColumn: CountryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 0bdb21d3-72d5-52c1-b09c-74689a0de013
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 0c4a3892-231a-546c-b0a4-199984941219
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_DimCountry = Source{[Schema="dbo",Item="DimCountry"]}[Data]
+				in
+				    dbo_DimCountry
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

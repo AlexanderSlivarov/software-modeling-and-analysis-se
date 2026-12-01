@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Patreon_Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "661c041e-2fcd-5c8d-bcbb-e295eb1ddaeb"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Patreon_Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e65f9002-5c10-5e21-9e55-0fd0a380cb5c"
+  }
+}
